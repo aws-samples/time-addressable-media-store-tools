@@ -190,7 +190,11 @@ const applyMarkerColor = (
   player: OmakasePlayerApi,
   markerId: string,
   markerColor: string,
-) => player.ui.updateStyleRule<MarkerStyle>({ id: markerId, style: { markerColor } });
+) =>
+  player.ui.updateStyleRule<MarkerStyle>({
+    id: markerId,
+    style: { markerColor },
+  });
 
 // `player.ui` keeps id rules for as long as the app leaves them, independent of the marker's life.
 const removeMarkerStyleRules = (
@@ -262,7 +266,9 @@ const syncSegmentMarkers = (
     segments.map((segment) => [segment.timerange, segment]),
   );
   const clipped = track.timedItems.flatMap((marker) => {
-    const segment = segmentsByTimerange.get(marker.data?.[SEGMENT_TIMERANGE_ATTR]);
+    const segment = segmentsByTimerange.get(
+      marker.data?.[SEGMENT_TIMERANGE_ATTR],
+    );
     const full = segment
       ? segmentToMarker(segment, mediaStartTime, Number.POSITIVE_INFINITY)
       : null;
@@ -634,7 +640,9 @@ const createSegmentationLane = (
  * otherwise by construction, because the caller destroys and rebuilds them on every lane build
  * before this runs.
  */
-const segmentationLanesOnTimeline = (timeline: TimelineApi): MarkerTrackLane[] =>
+const segmentationLanesOnTimeline = (
+  timeline: TimelineApi,
+): MarkerTrackLane[] =>
   timeline
     .getTimelineLanes()
     .filter(
@@ -791,7 +799,9 @@ const guardSegmentationOverlap = (
   );
   track.onEvent$.pipe(takeUntil(destroy$)).subscribe({
     next: (event) => {
-      if (event.type === TimedItemsTrackEventType.TIMED_ITEMS_TRACK_ITEMS_ADDED) {
+      if (
+        event.type === TimedItemsTrackEventType.TIMED_ITEMS_TRACK_ITEMS_ADDED
+      ) {
         for (const item of event.data.updatedTimedItems) {
           lastGoodTemporal.set(item.id, item.temporal);
         }
@@ -809,7 +819,8 @@ const guardSegmentationOverlap = (
           if (!marker) continue;
           if (checkMarkerOverlap(track, marker)) {
             const lastGood = lastGoodTemporal.get(item.id);
-            if (lastGood) track.updateTimedItem(item.id, { temporal: lastGood });
+            if (lastGood)
+              track.updateTimedItem(item.id, { temporal: lastGood });
           } else {
             lastGoodTemporal.set(item.id, marker.temporal);
           }
@@ -833,7 +844,8 @@ const attachChromingThumbnailTrack = (
   track: ThumbnailTrack,
 ) =>
   player.chroming.setThumbnailTrack(TrackSource.fromTrack(track)).subscribe({
-    error: (err) => console.error("Error setting chroming thumbnail track:", err),
+    error: (err) =>
+      console.error("Error setting chroming thumbnail track:", err),
   });
 
 /**

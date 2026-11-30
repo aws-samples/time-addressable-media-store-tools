@@ -288,9 +288,7 @@ export const useOmakasePlayer = ({
           },
           error: (err) => {
             console.error("Error loading TAMS media:", err);
-            callbacksRef.current.onError(
-              err.message || "Failed to load video",
-            );
+            callbacksRef.current.onError(err.message || "Failed to load video");
           },
         });
     },

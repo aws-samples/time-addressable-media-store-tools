@@ -70,29 +70,28 @@ const Tags = ({ entityType, entity, readOnly }: Props) => {
         return item.value;
       },
       sortingField: "value",
-      editConfig:
-        !readOnly
-          ? {
-              editingCell: (
-                item,
-                {
-                  currentValue,
-                  setValue,
-                }: {
-                  currentValue: string | undefined;
-                  setValue: (value: string) => void;
-                },
-              ) => {
-                return (
-                  <Input
-                    autoFocus
-                    value={currentValue ?? item.value}
-                    onChange={({ detail }) => setValue(detail.value)}
-                  />
-                );
+      editConfig: !readOnly
+        ? {
+            editingCell: (
+              item,
+              {
+                currentValue,
+                setValue,
+              }: {
+                currentValue: string | undefined;
+                setValue: (value: string) => void;
               },
-            }
-          : undefined,
+            ) => {
+              return (
+                <Input
+                  autoFocus
+                  value={currentValue ?? item.value}
+                  onChange={({ detail }) => setValue(detail.value)}
+                />
+              );
+            },
+          }
+        : undefined,
     },
     ...(!readOnly
       ? [

@@ -22,11 +22,7 @@ const Profile = () => {
   return !loadingProfile ? (
     profile ? (
       <SpaceBetween size="l">
-        <Header
-          variant="h2"
-        >
-          Profile details
-        </Header>
+        <Header variant="h2">Profile details</Header>
         <EntityDetails entityType="profiles" entity={profile} readOnly={true} />
         <Tabs
           tabs={[
@@ -34,7 +30,11 @@ const Profile = () => {
               label: "Flow Metadata",
               id: "flow_metadata",
               content: (
-                <EntityDetails entityType="flow_metadata" entity={profile.flow_metadata} readOnly={true} />
+                <EntityDetails
+                  entityType="flow_metadata"
+                  entity={profile.flow_metadata}
+                  readOnly={true}
+                />
               ),
             },
             {

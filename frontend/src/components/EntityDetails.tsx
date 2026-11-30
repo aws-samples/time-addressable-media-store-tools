@@ -13,13 +13,8 @@ import chunkArray from "@/utils/chunkArray";
 import { parseTimerangeDateTime } from "@/utils/timerange";
 import { Flow, Source, WebhookGet, Profile } from "@/types/tams";
 
-
 type EntityDetailsEntity =
-  | Source
-  | Flow
-  | WebhookGet
-  | Profile
-  | Profile["flow_metadata"];
+  Source | Flow | WebhookGet | Profile | Profile["flow_metadata"];
 
 type Props = {
   entityType: string;

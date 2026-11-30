@@ -101,30 +101,33 @@ const THUMBNAIL_LANE_CONFIG = {
 // `markerColor` stays per-marker; everything else moved up to the lane style
 // (`MarkerOnMarkerTrackLaneStyle`, mixed into `MarkerTrackLaneStyle`). We already applied a
 // single style to every marker in a lane, so the values map across one-for-one.
-export const SEGMENT_MARKER_LANE_STYLE: Partial<MarkerOnMarkerTrackLaneStyle> = {
-  markerSymbol: "triangle",
-  markerSymbolSize: 15,
-  markerAreaOpacity: 0.2,
-  markerLineOpacity: 0.5,
-  markerHandleAreaOpacity: 0.5,
-  markerRenderType: "default",
-};
+export const SEGMENT_MARKER_LANE_STYLE: Partial<MarkerOnMarkerTrackLaneStyle> =
+  {
+    markerSymbol: "triangle",
+    markerSymbolSize: 15,
+    markerAreaOpacity: 0.2,
+    markerLineOpacity: 0.5,
+    markerHandleAreaOpacity: 0.5,
+    markerRenderType: "default",
+  };
 
 // Shape and opacity only. Split out from the lane style below because per-marker id rules must not
 // carry `markerRenderType` — that is the key `useMarkerFocusStyles` toggles at the same cascade
 // level to draw the selection band, and a competing id rule would clobber it.
-export const SEGMENTATION_MARKER_SHAPE: Partial<MarkerOnMarkerTrackLaneStyle> = {
-  markerSymbol: "square",
-  markerSymbolSize: 15,
-  markerAreaOpacity: 0.2,
-  markerLineOpacity: 0.5,
-  markerHandleAreaOpacity: 0.5,
-};
+export const SEGMENTATION_MARKER_SHAPE: Partial<MarkerOnMarkerTrackLaneStyle> =
+  {
+    markerSymbol: "square",
+    markerSymbolSize: 15,
+    markerAreaOpacity: 0.2,
+    markerLineOpacity: 0.5,
+    markerHandleAreaOpacity: 0.5,
+  };
 
-export const SEGMENTATION_MARKER_LANE_STYLE: Partial<MarkerOnMarkerTrackLaneStyle> = {
-  ...SEGMENTATION_MARKER_SHAPE,
-  markerRenderType: "default",
-};
+export const SEGMENTATION_MARKER_LANE_STYLE: Partial<MarkerOnMarkerTrackLaneStyle> =
+  {
+    ...SEGMENTATION_MARKER_SHAPE,
+    markerRenderType: "default",
+  };
 
 const COLORS = {
   [Mode.Dark]: {
