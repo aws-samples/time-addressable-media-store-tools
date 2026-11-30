@@ -133,12 +133,7 @@ const Profiles = () => {
   return (
     <>
       <Table
-        header={
-          <Header
-          >
-            Profiles
-          </Header>
-        }
+        header={<Header>Profiles</Header>}
         {...collectionProps}
         variant="borderless"
         loadingText="Loading resources"

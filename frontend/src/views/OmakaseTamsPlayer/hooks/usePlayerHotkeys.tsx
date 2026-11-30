@@ -32,8 +32,7 @@ const HOTKEYS: HotkeyBinding[] = [
   {
     code: "Space",
     modifiers: { ctrl: false, meta: false },
-    action: (p) =>
-      playback(p).playing ? p.player.pause() : p.player.play(),
+    action: (p) => (playback(p).playing ? p.player.pause() : p.player.play()),
   },
   {
     code: "KeyS",

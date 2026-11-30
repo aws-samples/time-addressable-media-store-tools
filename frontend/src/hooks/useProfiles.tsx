@@ -35,7 +35,9 @@ export const useProfile = (profileId: Uuid) => {
     data: Profile;
     headers: Record<string, string>;
     nextLink?: string;
-  }>(["/service/profiles", profileId], ([path, profileId]) => get(`${path}/${profileId}`));
+  }>(["/service/profiles", profileId], ([path, profileId]) =>
+    get(`${path}/${profileId}`),
+  );
 
   return {
     profile: response?.data,

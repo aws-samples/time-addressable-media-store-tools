@@ -56,9 +56,21 @@ const Header = () => {
               id: "versions",
               text: "Versions",
               items: [
-                { id: "api-version", text: `API: ${service?.api_version ?? "…"}`, disabled: true },
-                { id: "service-version", text: `Service: ${service?.service_version ?? "unknown"}`, disabled: true },
-                { id: "tools-version", text: `TAMS Tools: ${SOLUTION_VERSION}`, disabled: true },
+                {
+                  id: "api-version",
+                  text: `API: ${service?.api_version ?? "…"}`,
+                  disabled: true,
+                },
+                {
+                  id: "service-version",
+                  text: `Service: ${service?.service_version ?? "unknown"}`,
+                  disabled: true,
+                },
+                {
+                  id: "tools-version",
+                  text: `TAMS Tools: ${SOLUTION_VERSION}`,
+                  disabled: true,
+                },
               ],
             },
             { id: "signout", text: "Sign out" },

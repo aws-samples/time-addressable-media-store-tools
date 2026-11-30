@@ -4,7 +4,11 @@ import type { Service } from "@/types/tams";
 
 export const useService = () => {
   const { get } = useApi();
-  const { data: response, error, isLoading } = useSWR<{
+  const {
+    data: response,
+    error,
+    isLoading,
+  } = useSWR<{
     data: Service;
   }>("/service", (path: string) => get<Service>(path));
 
