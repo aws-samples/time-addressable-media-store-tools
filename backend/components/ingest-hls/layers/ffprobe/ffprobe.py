@@ -86,8 +86,10 @@ def ffprobe_link(source, byterange=None, init=None, show_packets=False):
             data = init_bytes + media_bytes
             suffix = os.path.splitext(source_parse.path)[1]
             with tempfile.NamedTemporaryFile(
-                delete=False, suffix=suffix, dir="/tmp"
-            ) as tmp:  # nosec B108 - /tmp is the only writable path in Lambda
+                delete=False,
+                suffix=suffix,
+                dir="/tmp",  # nosec B108 - /tmp is the only writable path in Lambda
+            ) as tmp:
                 tmp.write(data)
                 tmp_path = tmp.name
             target = tmp_path

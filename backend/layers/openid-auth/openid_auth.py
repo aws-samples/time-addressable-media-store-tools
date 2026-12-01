@@ -54,7 +54,7 @@ class Credentials:
                 UserPoolId=self._user_pool_id, ClientId=self._client_id
             )
             self._client_secret = user_pool_client["UserPoolClient"]["ClientSecret"]
-        except (BotoCoreError, ClientError):
+        except BotoCoreError, ClientError:
             return
 
     def _get_secret_values(self):
@@ -62,7 +62,7 @@ class Credentials:
         try:
             client = boto3.client("secretsmanager")
             secret_response = client.get_secret_value(SecretId=self._secret_arn)
-        except (BotoCoreError, ClientError):
+        except BotoCoreError, ClientError:
             return
         secret_string = secret_response.get("SecretString")
         if not secret_string:

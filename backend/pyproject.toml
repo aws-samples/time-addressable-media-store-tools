@@ -13,3 +13,16 @@ dev = [
     "requests>=2.33.0",
     "crhelper>=2.0.12",
 ]
+
+# Ruff settings for every Python file in backend/, used by the pre-commit hooks
+# and by editors. The target version comes from requires-python above, which
+# matches the python3.14 Lambda runtime.
+[tool.ruff.lint]
+select = [
+    "I",    # import sorting
+    "E4",   # pycodestyle: import errors
+    "E7",   # pycodestyle: statement errors
+    "E9",   # pycodestyle: syntax and runtime errors
+    "F",    # pyflakes: undefined names, unused imports and variables
+    "PLE",  # pylint error checks
+]

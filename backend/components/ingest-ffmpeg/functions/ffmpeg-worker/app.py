@@ -62,7 +62,7 @@ def calculate_ffmpeg_timing(segment):
             }
 
         return {"input": input_timing, "output": output_timing}
-    except (KeyError, ValueError, ZeroDivisionError):
+    except KeyError, ValueError, ZeroDivisionError:
         return {"input": {}, "output": {}}
 
 
