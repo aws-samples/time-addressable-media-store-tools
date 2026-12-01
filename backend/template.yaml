@@ -166,13 +166,6 @@ Resources:
 
   CustomResourceFunction:
     Type: AWS::Serverless::Function
-    Metadata:
-      cfn_nag:
-        rules_to_suppress:
-          - id: W89
-            reason: VPC not required
-          - id: W92
-            reason: ReservedConcurrentExecutions not required
     Properties:
       Timeout: 30
       MemorySize: 128
@@ -281,24 +274,26 @@ Resources:
   MediaConvertBucket:
     Type: AWS::S3::Bucket
     Metadata:
-      cfn_nag:
-        rules_to_suppress:
-          - id: W35
-            reason: Access logging not required
-          - id: W41
-            reason: Encryption not required
-          - id: W51
-            reason: Bucket policy not required
+      checkov:
+        skip:
+          - id: CKV_AWS_18
+            comment: Access logging not required
+          - id: CKV_AWS_21
+            comment: Holds job outputs that are re-created by running the job again; versioning not required
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
 
   MediaConvertRole:
     Type: AWS::IAM::Role
     Metadata:
-      cfn_nag:
-        rules_to_suppress:
-          - id: W11
-            reason: Resource level permissions not possible
-          - id: F3
-            reason: Full access to this S3 bucket required
+      checkov:
+        skip:
+          - id: CKV_AWS_111
+            comment: Resource level permissions not possible
     Properties:
       AssumeRolePolicyDocument:
         Version: "2012-10-17"
@@ -385,15 +380,6 @@ Resources:
 
   EditByReferenceFunction:
     Type: AWS::Serverless::Function
-    Metadata:
-      cfn_nag:
-        rules_to_suppress:
-          - id: W11
-            reason: Resource level permissions not possible
-          - id: W89
-            reason: VPC not required
-          - id: W92
-            reason: ReservedConcurrentExecutions not required
     Properties:
       Timeout: 900
       MemorySize: 1024

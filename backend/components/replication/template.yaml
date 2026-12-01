@@ -64,11 +64,19 @@ Resources:
 
   Api:
     Type: AWS::Serverless::Api
+    Metadata:
+      checkov:
+        skip:
+          - id: CKV_AWS_76
+            comment: Access logging on REST APIs needs the account-wide API Gateway CloudWatch Logs role, which this stack does not manage
+          - id: CKV_AWS_120
+            comment: Webhook receiver; every request must reach the function, so responses are not cached
     Properties:
       OpenApiVersion: 3.0.1
       EndpointConfiguration:
         Type: REGIONAL
       StageName: Prod
+      TracingEnabled: true
       Auth:
         ApiKeyRequired: True
         UsagePlan:
@@ -76,13 +84,6 @@ Resources:
 
   WebhookReceiverFunction:
     Type: AWS::Serverless::Function
-    Metadata:
-      cfn_nag:
-        rules_to_suppress:
-          - id: W89
-            reason: VPC not required
-          - id: W92
-            reason: ReservedConcurrentExecutions not required
     Properties:
       CodeUri: functions/webhook-receiver/
       Layers:
@@ -114,15 +115,6 @@ Resources:
 
   FlowHierachyResolverFunction:
     Type: AWS::Serverless::Function
-    Metadata:
-      cfn_nag:
-        rules_to_suppress:
-          - id: W11
-            reason: Resource level permissions not possible
-          - id: W89
-            reason: VPC not required
-          - id: W92
-            reason: ReservedConcurrentExecutions not required
     Properties:
       CodeUri: functions/flow-hierarchy-resolver/
       Layers:
@@ -158,10 +150,10 @@ Resources:
   ReplicationFlowLogGroup:
     Type: AWS::Logs::LogGroup
     Metadata:
-      cfn_nag:
-        rules_to_suppress:
-          - id: W84
-            reason: Encryption no required.
+      checkov:
+        skip:
+          - id: CKV_AWS_158
+            comment: Encryption not required
     Properties:
       LogGroupName: !Sub /aws/vendedlogs/states/${ParentStackName}-replication-flow
       RetentionInDays: 30

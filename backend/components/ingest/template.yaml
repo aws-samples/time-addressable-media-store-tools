@@ -48,13 +48,6 @@ Resources:
 
   SqsSegmentIngestionFunction:
     Type: AWS::Serverless::Function
-    Metadata:
-      cfn_nag:
-        rules_to_suppress:
-          - id: W89
-            reason: VPC not required
-          - id: W92
-            reason: ReservedConcurrentExecutions not required
     Properties:
       CodeUri: functions/sqs-segment-ingestion
       RecursiveLoop: Allow
@@ -96,10 +89,10 @@ Resources:
   SegmentIngestQueue:
     Type: AWS::SQS::Queue
     Metadata:
-      cfn_nag:
-        rules_to_suppress:
-          - id: W48
-            reason: Encryption not required
+      checkov:
+        skip:
+          - id: CKV_AWS_27
+            comment: Encryption not required
     Properties:
       VisibilityTimeout: 300
       MessageRetentionPeriod: 86400
@@ -112,10 +105,10 @@ Resources:
   SegmentIngestDLQ:
     Type: AWS::SQS::Queue
     Metadata:
-      cfn_nag:
-        rules_to_suppress:
-          - id: W48
-            reason: Encryption not required
+      checkov:
+        skip:
+          - id: CKV_AWS_27
+            comment: Encryption not required
     Properties:
       VisibilityTimeout: 300
       MessageRetentionPeriod: 86400
@@ -123,10 +116,10 @@ Resources:
   IngestCreateNewFlowLogGroup:
     Type: AWS::Logs::LogGroup
     Metadata:
-      cfn_nag:
-        rules_to_suppress:
-          - id: W84
-            reason: Encryption no required.
+      checkov:
+        skip:
+          - id: CKV_AWS_158
+            comment: Encryption not required
     Properties:
       LogGroupName: !Sub /aws/vendedlogs/states/${ParentStackName}-ingest-create-new-flow
       RetentionInDays: 30
@@ -212,13 +205,6 @@ Resources:
 
   ApplyChangesFunction:
     Type: AWS::Serverless::Function
-    Metadata:
-      cfn_nag:
-        rules_to_suppress:
-          - id: W89
-            reason: VPC not required
-          - id: W92
-            reason: ReservedConcurrentExecutions not required
     Properties:
       CodeUri: functions/apply-changes
 
