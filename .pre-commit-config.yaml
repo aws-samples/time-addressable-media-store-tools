@@ -31,13 +31,14 @@ repos:
         files: .
 
   # CloudFormation Lint
-  - repo: https://github.com/aws-cloudformation/cfn-python-lint
-    rev: v1.55.1
+  - repo: https://github.com/aws-cloudformation/cfn-lint
+    rev: v1.61.0
     hooks:
-      - id: cfn-python-lint
+      - id: cfn-lint
         name: cfn-lint
-        files: .*template\.yaml$
-        exclude: ^\..*$
+        # Every CloudFormation template in the repository. Other hooks reuse
+        # this pattern through the *cfn_templates alias.
+        files: &cfn_templates ^backend/((components/[^/]+/)?template|templates/[^/]+)\.yaml$
 
   # CloudFormation Nag
   - repo: https://github.com/stelligent/cfn_nag
@@ -53,8 +54,7 @@ repos:
     rev: v0.21.0
     hooks:
       - id: yamlfmt
-        files: .*template\.yaml$
-        exclude: ^\..*$
+        files: *cfn_templates
 
   # Python linting and formatting (settings in backend/pyproject.toml)
   - repo: https://github.com/astral-sh/ruff-pre-commit
