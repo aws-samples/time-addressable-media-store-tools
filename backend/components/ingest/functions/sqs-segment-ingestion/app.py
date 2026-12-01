@@ -127,7 +127,7 @@ def upload_file(flow_id: str, data: bytes, object_id: str | None) -> dict:
                 already_exists = "already exist" in ex.response.json().get(
                     "message", ""
                 )
-            except (ValueError, KeyError, AttributeError):
+            except ValueError, KeyError, AttributeError:
                 already_exists = False
             if not already_exists:
                 raise ex

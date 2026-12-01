@@ -632,7 +632,11 @@ class ProcessMessageTest(unittest.TestCase):
                 app, "is_out_of_time", side_effect=out_of_time or (lambda: False)
             ),
         ):
-            app.process_message(message=message, task_token="token", progress={})
+            app.process_message(
+                message=message,
+                task_token="token",  # nosec B106 - placeholder task token, not a credential
+                progress={},
+            )
         self.sfn = sfn
         self.sent_segments = [
             s for call in send_batch.call_args_list for s in call.args[0]
