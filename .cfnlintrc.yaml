@@ -1,0 +1,12 @@
+# cfn-lint settings for every template. cfn-lint reads this file only when it
+# runs from the repository root (the pre-commit hook and the editor).
+# These lists replace the same lists in ~/.cfnlintrc, and a template's own
+# Metadata cfn-lint ignore_checks replaces them for that template, so keep
+# ignores here.
+ignore_checks:
+  # Informational: stateful resources without an explicit DeletionPolicy and
+  # UpdateReplacePolicy.
+  - I3011
+  # Informational (experimental): suggests adding
+  # Metadata.com.aws.cloudformation.Context blocks describing the architecture.
+  - I4010
