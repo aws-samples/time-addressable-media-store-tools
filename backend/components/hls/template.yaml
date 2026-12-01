@@ -52,11 +52,6 @@ Resources:
 
   HlsGeneratorFunctionUrlPermission:
     Type: AWS::Lambda::Permission
-    Metadata:
-      cfn_nag:
-        rules_to_suppress:
-          - id: W24
-            reason: Required permission to allow Lambda to generate pre-signed URLs for itself
     Properties:
       FunctionName: !GetAtt HlsGeneratorFunction.Arn
       FunctionUrlAuthType: AWS_IAM
@@ -65,13 +60,6 @@ Resources:
 
   HlsGeneratorFunction:
     Type: AWS::Serverless::Function
-    Metadata:
-      cfn_nag:
-        rules_to_suppress:
-          - id: W89
-            reason: VPC not required
-          - id: W92
-            reason: ReservedConcurrentExecutions not required
     Properties:
       CodeUri: functions/hls-generator/
       FunctionUrlConfig:
