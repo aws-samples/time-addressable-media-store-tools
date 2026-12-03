@@ -4,12 +4,19 @@ import VideoJS from "./components/VideoJS";
 import { useParams } from "react-router";
 import { useLambdaPresignedUrl } from "@/hooks/useLambdaPresignedUrl";
 import "./hlsjsSourceHandler";
+import { isValidUuid } from "@/utils/validateUuid";
 import type videojs from "video.js";
 import type { Uuid } from "@/types/tams";
 
 export const HlsPlayer = () => {
   const { type, id } = useParams<{ type: string; id: Uuid }>();
-  const { url, isLoading } = useLambdaPresignedUrl(type!, id!);
+  // The route values become the path of the signed manifest URL, so accept only the expected ones.
+  const isValidAddress =
+    (type === "flows" || type === "sources") && !!id && isValidUuid(id);
+  const { url, isLoading } = useLambdaPresignedUrl(
+    isValidAddress ? type : "",
+    isValidAddress ? id : "",
+  );
   const playerRef = useRef<ReturnType<typeof videojs> | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -41,7 +48,13 @@ export const HlsPlayer = () => {
     });
   }, []);
 
-  if (!type || !id) return null;
+  if (!isValidAddress) {
+    return (
+      <Alert type="error" header="Invalid player address">
+        The address must name a flow or source by its id.
+      </Alert>
+    );
+  }
 
   return (
     <Box textAlign="center">
