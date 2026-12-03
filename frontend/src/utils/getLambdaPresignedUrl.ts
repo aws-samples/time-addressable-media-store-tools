@@ -13,8 +13,13 @@ const getLambdaPresignedUrl = async ({
   path,
   credentials,
 }: GetLambdaPresignedUrlParams): Promise<string> => {
-  const resolvedCredentials = await credentials();
   const url = new URL(path, functionUrl);
+  // A path starting with `//host` or `https://host` replaces the host when resolved, so never
+  // sign a URL that is not on the function URL's origin.
+  if (url.origin !== new URL(functionUrl).origin) {
+    throw new Error(`Refusing to sign a URL outside ${functionUrl}`);
+  }
+  const resolvedCredentials = await credentials();
 
   const signer = new AwsV4Signer({
     url: url.toString(),
