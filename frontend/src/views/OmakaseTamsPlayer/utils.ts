@@ -32,6 +32,7 @@ import type {
   TimelineApi,
 } from "@byomakase/omakase-player";
 import { TimeRangeUtil } from "@byomakase/omakase-react-components";
+import { AWS_TAMS_ENDPOINT } from "@/constants";
 import {
   SEGMENT_MARKER_LANE_STYLE,
   SEGMENTATION_MARKER_LANE_STYLE,
@@ -1225,15 +1226,25 @@ const isPresignedS3Url = (url: string): boolean => {
   }
 };
 
+// The TAMS spec says clients SHOULD include credentials for `get_urls` only when they are on the
+// same origin as the service, so caller-supplied URLs on other hosts must never receive the token.
+const isTamsApiUrl = (url: string): boolean => {
+  try {
+    return new URL(url).origin === new URL(AWS_TAMS_ENDPOINT).origin;
+  } catch {
+    return false;
+  }
+};
+
 export const createAuthenticationConfig = (accessToken: string) => {
   return {
     type: "custom" as const,
     headers: (url: string): { headers: { [header: string]: string } } => {
-      // Pre-signed URLs already have auth in query params, don't add header
-      if (isPresignedS3Url(url)) {
+      // Only TAMS API requests get the Bearer token. Pre-signed URLs never do, even on the API's
+      // origin: they carry their own auth in the query, and S3 rejects a request with both.
+      if (!isTamsApiUrl(url) || isPresignedS3Url(url)) {
         return { headers: {} };
       }
-      // TAMS API requests need Bearer token
       return {
         headers: {
           Authorization: `Bearer ${accessToken || ""}`,
