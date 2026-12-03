@@ -1,12 +1,12 @@
 import { Link } from "react-router";
 import { Table } from "@cloudscape-design/components";
 import { useCollection } from "@cloudscape-design/collection-hooks";
-import { useSourceFlows } from "@/hooks/useSources";
+import { useFlowsBySource } from "@/hooks/useFlows";
 import { Uuid, Flow } from "@/types/tams";
 import type { TableProps } from "@cloudscape-design/components";
 
 const FlowsTab = ({ sourceId }: { sourceId: Uuid }) => {
-  const { flows, isLoading: loadingFlows } = useSourceFlows(sourceId);
+  const { flows, isLoading: loadingFlows } = useFlowsBySource(sourceId);
 
   const columnDefinitions: TableProps.ColumnDefinition<Flow>[] = [
     {

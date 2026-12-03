@@ -1,4 +1,6 @@
 import { formatPrecedence, nodeSize } from "./constants";
+import { TAMS_PAGE_LIMIT } from "@/constants";
+import paginationFetcher from "@/utils/paginationFetcher";
 import type { Flow, Source } from "@/types/tams";
 import type { ApiClient } from "@/types/utils";
 
@@ -13,58 +15,60 @@ const getEntities = async (
   api: ApiClient,
   path: string,
   graph: EntityGraph = {},
+  // Paths already fetched or being fetched. A path is added before its request starts, so
+  // parallel branches of the walk never fetch the same record twice.
+  visited: Set<string> = new Set(),
 ) => {
-  // If we've already processed this path, return
-  if (graph[path]) return graph;
+  if (visited.has(path)) return graph;
+  visited.add(path);
 
   // Fetch current path data
   const { data: resp } = await api.get<Entity>(path);
   graph[path] = resp;
 
   // Collect all promises for parallel execution
-  const promises = [];
+  const promises: Promise<EntityGraph>[] = [];
+  const visit = (childPath: string) => {
+    if (!visited.has(childPath)) {
+      promises.push(getEntities(api, childPath, graph, visited));
+    }
+  };
 
   if (isFlow(resp)) {
-    const sourcePath = `/sources/${resp.source_id}`;
-    if (!graph[sourcePath]) {
-      promises.push(getEntities(api, sourcePath, graph));
-    }
+    visit(`/sources/${resp.source_id}`);
   } else {
-    // Handle source flows in parallel
-    const { data: source_flows } = await api.get<Flow[]>(
-      `/flows?source_id=${resp.id}`,
+    // A source's flows are added to the graph from this listing; they are not walked further.
+    const sourceFlows = await paginationFetcher<Flow>(
+      `/flows?source_id=${resp.id}&limit=${TAMS_PAGE_LIMIT}`,
+      api,
     );
-    source_flows.forEach((flow) => {
+    sourceFlows.forEach((flow) => {
       const flowPath = `/flows/${flow.id}`;
-      graph[flowPath] = flow;
+      if (!visited.has(flowPath)) {
+        visited.add(flowPath);
+        graph[flowPath] = flow;
+      }
     });
   }
 
   // Handle collected_by
   if (resp.collected_by) {
     const type = isFlow(resp) ? "flows" : "sources";
-    const collectedPromises = resp.collected_by
-      .filter((collection) => !graph[`/${type}/${collection}`])
-      .map((collection) => getEntities(api, `/${type}/${collection}`, graph));
-    promises.push(...collectedPromises);
+    resp.collected_by.forEach((collection) => visit(`/${type}/${collection}`));
   }
 
   // Handle flow collections
   if (isFlow(resp) && resp.flow_collection) {
-    const flowPromises = resp.flow_collection
-      .filter((collection) => !graph[`/flows/${collection.id}`])
-      .map((collection) => getEntities(api, `/flows/${collection.id}`, graph));
-    promises.push(...flowPromises);
+    resp.flow_collection.forEach((collection) =>
+      visit(`/flows/${collection.id}`),
+    );
   }
 
   // Handle source collections
   if (!isFlow(resp) && resp.source_collection) {
-    const sourcePromises = resp.source_collection
-      .filter((collection) => !graph[`/sources/${collection.id}`])
-      .map((collection) =>
-        getEntities(api, `/sources/${collection.id}`, graph),
-      );
-    promises.push(...sourcePromises);
+    resp.source_collection.forEach((collection) =>
+      visit(`/sources/${collection.id}`),
+    );
   }
 
   // Wait for all recursive calls to complete
@@ -193,8 +197,15 @@ export const getElements = async (api: ApiClient, path: string) => {
       classes: ["represents"],
     }));
 
+  // Drop edges to entities that were not loaded, e.g. a collected flow that the walk never
+  // reached: the graph library throws on an edge whose source or target node does not exist.
+  const nodeIds = new Set(nodes.map((node) => node.data.id));
+  const edges = [...collectsEdges, ...representsEdges].filter(
+    (edge) => nodeIds.has(edge.data.source) && nodeIds.has(edge.data.target),
+  );
+
   // return combined list of all elements
-  return [...nodes, ...collectsEdges, ...representsEdges];
+  return [...nodes, ...edges];
 };
 
 export default getElements;
