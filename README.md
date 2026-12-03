@@ -107,6 +107,17 @@ npm run build
 
 Then take the contents of the `dist` subfolder and place this on the web server of your choosing.
 
+### Recommended web server headers
+
+To stop other websites from embedding the web app in a hidden frame and steering a signed-in user's clicks (clickjacking), configure your web server to send these headers on every response:
+
+```text
+Content-Security-Policy: frame-ancestors 'self'
+X-Frame-Options: SAMEORIGIN
+```
+
+The web server must send these headers. Browsers ignore them if they are set in the page with a `<meta>` tag.
+
 ## Usage
 
 In the initial state the Web App will have a simple interface. This allows you to browse and view the basic data held in your TAMS store. It also includes MediaConvert job management and enhanced export capabilities.
