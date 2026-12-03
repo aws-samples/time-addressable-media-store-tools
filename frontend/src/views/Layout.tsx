@@ -12,6 +12,7 @@ import {
 } from "@cloudscape-design/components";
 import { Outlet, useLocation } from "react-router";
 import Header from "@/components/Header";
+import ErrorBoundary from "@/components/ErrorBoundary";
 import { useState } from "react";
 import useAlertsStore from "@/stores/useAlertsStore";
 import { useFollowLink } from "@/hooks/useFollowLink";
@@ -135,7 +136,9 @@ const Layout = () => {
         toolsHide
         content={
           <ContentLayout disableOverlap>
-            <Outlet />
+            <ErrorBoundary resetKey={pathname}>
+              <Outlet />
+            </ErrorBoundary>
           </ContentLayout>
         }
         maxContentWidth={Number.MAX_VALUE}
