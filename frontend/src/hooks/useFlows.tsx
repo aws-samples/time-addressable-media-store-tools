@@ -46,7 +46,9 @@ const useFlowsQuery = (url: string | null) => {
 export const useFlows = () => useFlowsQuery(`/flows?limit=${TAMS_PAGE_LIMIT}`);
 
 export const useFlowsBySource = (sourceId: Uuid) =>
-  useFlowsQuery(sourceId ? `/flows?source_id=${sourceId}` : null);
+  useFlowsQuery(
+    sourceId ? `/flows?source_id=${sourceId}&limit=${TAMS_PAGE_LIMIT}` : null,
+  );
 
 export const useFlow = (flowId: Uuid) => {
   const { get } = useApi();
