@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { Table } from "@cloudscape-design/components";
+import { Table, TruncatedText } from "@cloudscape-design/components";
 import { useCollection } from "@cloudscape-design/collection-hooks";
 import { useFlowsBySource } from "@/hooks/useFlows";
 import { Uuid, Flow } from "@/types/tams";
@@ -19,8 +19,9 @@ const FlowsTab = ({ sourceId }: { sourceId: Uuid }) => {
     {
       id: "description",
       header: "Description",
-      cell: (item) => item.description,
+      cell: (item) => <TruncatedText>{item.description}</TruncatedText>,
       sortingField: "description",
+      maxWidth: 400,
     },
   ];
 

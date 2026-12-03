@@ -10,6 +10,7 @@ import {
   Table,
   TextFilter,
   Toggle,
+  TruncatedText,
 } from "@cloudscape-design/components";
 import { Link } from "react-router";
 import { useCollection } from "@cloudscape-design/collection-hooks";
@@ -50,14 +51,16 @@ const columnDefinitions: TableProps.ColumnDefinition<Source>[] = [
   {
     id: "label",
     header: "Label",
-    cell: (item) => item.label,
+    cell: (item) => <TruncatedText>{item.label}</TruncatedText>,
     sortingField: "label",
+    maxWidth: 300,
   },
   {
     id: "description",
     header: "Description",
-    cell: (item) => item.description,
+    cell: (item) => <TruncatedText>{item.description}</TruncatedText>,
     sortingField: "description",
+    maxWidth: 400,
   },
   {
     id: "created_by",
