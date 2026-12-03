@@ -11,6 +11,7 @@ import {
   Table,
   TextFilter,
   Toggle,
+  TruncatedText,
 } from "@cloudscape-design/components";
 import { useFlows } from "@/hooks/useFlows";
 import { Link } from "react-router";
@@ -45,14 +46,16 @@ const columnDefinitions: TableProps.ColumnDefinition<Flow>[] = [
   {
     id: "label",
     header: "Label",
-    cell: (item) => item.label,
+    cell: (item) => <TruncatedText>{item.label}</TruncatedText>,
     sortingField: "label",
+    maxWidth: 300,
   },
   {
     id: "description",
     header: "Description",
-    cell: (item) => item.description,
+    cell: (item) => <TruncatedText>{item.description}</TruncatedText>,
     sortingField: "description",
+    maxWidth: 400,
   },
   {
     id: "format",

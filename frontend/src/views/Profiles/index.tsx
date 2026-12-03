@@ -7,6 +7,7 @@ import {
   Pagination,
   Table,
   TextFilter,
+  TruncatedText,
 } from "@cloudscape-design/components";
 import { useProfiles } from "@/hooks/useProfiles";
 import { Link } from "react-router";
@@ -38,14 +39,16 @@ const columnDefinitions: TableProps.ColumnDefinition<Profile>[] = [
   {
     id: "label",
     header: "Label",
-    cell: (item) => item.label,
+    cell: (item) => <TruncatedText>{item.label}</TruncatedText>,
     sortingField: "label",
+    maxWidth: 300,
   },
   {
     id: "description",
     header: "Description",
-    cell: (item) => item.description,
+    cell: (item) => <TruncatedText>{item.description}</TruncatedText>,
     sortingField: "description",
+    maxWidth: 400,
   },
   {
     id: "created_by",
