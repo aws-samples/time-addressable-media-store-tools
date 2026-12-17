@@ -73,7 +73,7 @@
     "toml": "^5.0.1",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.68.0",
-    "vite": "^8.3.5"
+    "vite": "^8.4.4"
   },
   "optionalDependencies": {
     "@esbuild/darwin-arm64": "^0.28.2",
